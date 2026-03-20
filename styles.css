@@ -1,0 +1,54 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f7f9fb;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    margin-top: 20px;
+}
+
+.card {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+                0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.alert-row {
+    transition: all 0.3s ease;
+}
+
+.alert-row:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.delete-btn {
+    transition: background-color 0.15s;
+}
+
+#itemList {
+    max-height: 50vh;
+    overflow-y: auto;
+}
+
+#itemList::-webkit-scrollbar {
+    width: 8px;
+}
+
+#itemList::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 4px;
+}
+
+#itemList::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}

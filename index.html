@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Expiry Alert App</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <header class="text-center mb-6">
+            <h1 class="text-4xl font-extrabold text-gray-900 mb-2">ExpiryWatch</h1>
+            <p class="text-gray-500">Track and manage your perishable goods.</p>
+        </header>
+
+        <!-- User Info Card -->
+        <div class="card mb-6">
+            <p class="text-sm font-semibold text-gray-700">
+                Current User ID:
+                <span id="userIdDisplay" class="font-mono text-xs text-blue-600 bg-blue-50 p-1 rounded-md break-all">
+                    Loading...
+                </span>
+            </p>
+            <div id="loadingMessage" class="text-center text-sm text-yellow-600 mt-2 hidden">
+                Initializing database connection...
+            </div>
+        </div>
+
+        <!-- Add Item Form -->
+        <div class="card mb-8">
+            <h2 class="text-xl font-bold mb-4 text-gray-800">Add New Item</h2>
+            <form id="addItemForm" class="space-y-4">
+                <div>
+                    <label for="itemName" class="block text-sm font-medium text-gray-700 mb-1">Item Name</label>
+                    <input type="text" id="itemName" required placeholder="e.g., Milk, Bread, Vitamin C"
+                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div>
+                    <label for="expiryDate" class="block text-sm font-medium text-gray-700 mb-1">Expiry Date</label>
+                    <input type="date" id="expiryDate" required
+                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <button type="submit"
+                    class="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 shadow-md">
+                    Track Item
+                </button>
+                <p id="formMessage" class="text-center text-sm text-red-500 hidden"></p>
+            </form>
+        </div>
+
+        <!-- Expiry List -->
+        <div class="card">
+            <h2 class="text-xl font-bold mb-4 text-gray-800">
+                Tracked Items (<span id="itemCount">0</span>)
+            </h2>
+            <div id="itemList" class="divide-y divide-gray-100 -mx-1.5">
+                <div id="emptyState" class="text-center p-4 text-gray-500 italic text-sm">
+                    No items added yet. Start tracking!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
